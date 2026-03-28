@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strategic Command Center | ITExperts Agency</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffa8a3",
+              "on-secondary-fixed-variant": "#005967",
+              "secondary": "#54e0fd",
+              "primary-fixed": "#23eea8",
+              "tertiary-dim": "#675df9",
+              "tertiary-container": "#6c63ff",
+              "on-surface": "#f9f5fd",
+              "surface-bright": "#2c2b33",
+              "secondary-dim": "#40d2ee",
+              "on-primary": "#00563a",
+              "surface-tint": "#2ff3ad",
+              "on-primary-container": "#004c33",
+              "on-secondary-container": "#ebfaff",
+              "secondary-container": "#006879",
+              "inverse-surface": "#fcf8ff",
+              "on-primary-fixed-variant": "#005d3e",
+              "surface-container": "#19191f",
+              "error-container": "#9f0519",
+              "secondary-fixed-dim": "#45d4f1",
+              "error": "#ff716c",
+              "on-secondary": "#004d5a",
+              "on-tertiary": "#140076",
+              "primary": "#2ff3ad",
+              "background": "#0e0e13",
+              "surface-variant": "#25252d",
+              "on-secondary-fixed": "#003a44",
+              "on-surface-variant": "#acaab1",
+              "inverse-primary": "#006d4a",
+              "surface-container-low": "#131319",
+              "surface": "#0e0e13",
+              "primary-fixed-dim": "#00df9b",
+              "tertiary-fixed": "#aba7ff",
+              "on-tertiary-fixed": "#0e005e",
+              "secondary-fixed": "#5be2ff",
+              "surface-container-highest": "#25252d",
+              "primary-container": "#00e5a0",
+              "outline-variant": "#48474d",
+              "surface-container-high": "#1f1f26",
+              "surface-dim": "#0e0e13",
+              "on-primary-fixed": "#003d27",
+              "on-error": "#490006",
+              "surface-container-lowest": "#000000",
+              "inverse-on-surface": "#55545b",
+              "on-background": "#f9f5fd",
+              "tertiary": "#9691ff",
+              "on-tertiary-fixed-variant": "#2600be",
+              "error-dim": "#d7383b",
+              "outline": "#76747b",
+              "on-tertiary-container": "#000000",
+              "primary-dim": "#00df9b",
+              "tertiary-fixed-dim": "#9c98ff"
+            },
+            fontFamily: {
+              "headline": ["Barlow Condensed", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "2px", "xl": "4px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style type="text/tailwindcss">
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .dashboard-card {
+        background: rgba(19, 19, 25, 0.8);
+        border: 1px solid rgba(47, 243, 173, 0.1);
+        position: relative;
+      }
+      .dashboard-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--primary-color);
+        opacity: 0.3;
+      }
+      .scanline {
+        background: linear-gradient(to bottom, transparent 50%, rgba(47, 243, 173, 0.05) 51%, transparent 100%);
+        background-size: 100% 4px;
+      }
+      .text-glow-primary {
+        text-shadow: 0 0 10px rgba(47, 243, 173, 0.5);
+      }
+      .primary-gradient-bg {
+        background: linear-gradient(90deg, #2ff3ad 0%, #00e5a0 100%);
+      }
+      .grid-bg {
+        background-image: radial-gradient(circle at 2px 2px, rgba(47, 243, 173, 0.05) 1px, transparent 0);
+        background-size: 24px 24px;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary grid-bg">
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-surface-container-lowest border-b border-primary/20 backdrop-blur-md">
+<div class="flex items-center space-x-4">
+<div class="text-xl font-bold text-white tracking-widest font-headline uppercase italic">Command_Center_v4.0</div>
+<div class="hidden lg:flex items-center space-x-2 text-[10px] font-mono text-primary/60 border-l border-outline-variant/30 pl-4 uppercase">
+<span class="animate-pulse">●</span> System Status: Nominal
+            <span class="ml-4">Lat: 40.7128° N</span>
+<span class="ml-4">Uptime: 99.999%</span>
+</div>
+</div>
+<div class="hidden md:flex items-center space-x-6">
+<a class="font-mono text-xs font-medium tracking-tight uppercase text-primary border-b border-primary" href="#">Operations</a>
+<a class="font-mono text-xs font-medium tracking-tight uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Infrastruct</a>
+<a class="font-mono text-xs font-medium tracking-tight uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+<a class="font-mono text-xs font-medium tracking-tight uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Reports</a>
+</div>
+<button class="primary-gradient-bg text-on-primary-container px-4 py-1.5 rounded-sm font-bold text-xs uppercase tracking-tighter hover:brightness-110">
+        Initiate Protocol
+    </button>
+</nav>
+<header class="relative min-h-screen pt-24 pb-12 overflow-hidden px-6 lg:px-12 flex flex-col">
+<div class="absolute inset-0 z-0 opacity-20 scanline pointer-events-none"></div>
+<div class="grid lg:grid-cols-12 gap-6 items-start mb-6">
+<div class="lg:col-span-8 space-y-4">
+<div class="flex items-center space-x-2 font-mono text-xs text-primary bg-primary/5 border border-primary/20 px-3 py-1 w-fit">
+<span class="font-bold">[STRATEGIC_OVERVIEW]</span>
+<span class="opacity-50">SLA_COMPLIANCE_ACTIVE</span>
+</div>
+<h1 class="text-5xl lg:text-8xl font-headline font-extrabold leading-[0.9] text-white tracking-tighter uppercase italic">
+                Quantifiable Performance. <br/>
+<span class="text-primary text-glow-primary">Uncompromising</span> Security.
+            </h1>
+<p class="text-lg text-on-surface-variant max-w-2xl font-body leading-relaxed border-l-2 border-primary/40 pl-6 py-2">
+                Deploying enterprise-grade managed IT with measurable results. We integrate compliance, rapid response, and zero-trust architectures into a single, cohesive command structure for the modern CIO.
+            </p>
+</div>
+<div class="lg:col-span-4 h-full flex flex-col justify-end gap-4">
+<button class="primary-gradient-bg text-on-primary-container px-8 py-4 rounded-sm font-bold uppercase tracking-widest text-sm hover:brightness-110 shadow-lg shadow-primary/10">
+                Execute Security Audit
+            </button>
+<button class="px-8 py-4 rounded-sm border border-outline-variant text-on-surface font-bold uppercase tracking-widest text-sm hover:bg-surface-variant transition-all">
+                Access System Docs
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 flex-grow">
+<div class="dashboard-card p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Global_Threat_Level</span>
+<span class="text-error font-mono text-xs">LOW_RISK</span>
+</div>
+<div class="py-4">
+<div class="text-4xl font-mono font-bold text-white">0.002%</div>
+<div class="h-1.5 w-full bg-surface-container-highest mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[2%]"></div>
+</div>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-tight">Average monthly incident frequency across 200+ managed endpoints.</p>
+</div>
+<div class="dashboard-card p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Network_Stability</span>
+<span class="text-primary font-mono text-xs">OPTIMAL</span>
+</div>
+<div class="py-4">
+<div class="text-4xl font-mono font-bold text-white">99.99<span class="text-primary/50 text-2xl">9%</span></div>
+<div class="flex gap-1 mt-2">
+<div class="h-1.5 flex-1 bg-primary"></div>
+<div class="h-1.5 flex-1 bg-primary"></div>
+<div class="h-1.5 flex-1 bg-primary"></div>
+<div class="h-1.5 flex-1 bg-primary/30"></div>
+</div>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-tight">Guaranteed uptime for mission-critical cloud and on-premise infrastructure.</p>
+</div>
+<div class="dashboard-card md:col-span-2 p-0 overflow-hidden relative group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-50 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Cybersecurity visualizer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv-DCPncf-_QcyFXjXzcRDTb94DdF_TKhPKTxM1T_z401qCCmX4EMlUGPtszVa3sivIyfGzHINkh58oAcO1z7oEmQRIfUNMXsGQvhd1Tnnhx80xPiVQWLJtOHjGWrELw3D4f1Jg6dO6TmGVfmqPKWR5DaOldzDML6dJCPVQGPMGDZJdQlBDjmBm-8XHLp3JV9L2RhsY0WpVSvSVaJRBZMHoFDbwkrQHPnA2Uu3ucbmgMx9Zn_ucjjm96boi-1O5s4M01Lzi6kVAi7y"/>
+</div>
+<div class="relative z-10 p-6 flex flex-col h-full justify-between bg-gradient-to-t from-background via-transparent to-transparent">
+<div class="flex justify-between font-mono text-[10px] text-primary">
+<span>REAL_TIME_HEALTH_MONITOR</span>
+<span>ACTIVE_NODES: 14,282</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-headline font-bold text-white uppercase italic">Zero-Trust Environment Engaged</h3>
+<div class="flex items-center space-x-4">
+<div class="w-32 h-2 bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<span class="font-mono text-xs">LATENCY: 12ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<section class="py-24 bg-surface-container-lowest border-y border-outline-variant/10">
+<div class="px-6 lg:px-12">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+<div class="space-y-4">
+<h2 class="text-5xl font-headline font-bold text-white uppercase italic tracking-tighter">Operational Modules</h2>
+<p class="text-on-surface-variant max-w-xl border-l border-primary/30 pl-4 font-mono text-sm">Advanced technical capabilities delivered via agile deployment frameworks.</p>
+</div>
+<div class="flex flex-wrap gap-2 font-mono text-[10px]">
+<button class="bg-primary text-on-primary px-4 py-1 uppercase font-bold tracking-widest">All_Systems</button>
+<button class="bg-surface-container border border-outline-variant px-4 py-1 uppercase text-on-surface-variant hover:border-primary/50 transition-colors">Infra</button>
+<button class="bg-surface-container border border-outline-variant px-4 py-1 uppercase text-on-surface-variant hover:border-primary/50 transition-colors">Security</button>
+<button class="bg-surface-container border border-outline-variant px-4 py-1 uppercase text-on-surface-variant hover:border-primary/50 transition-colors">Compliance</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-6 py-8 hover:bg-primary/5 transition-colors px-4 border-l-2 border-transparent hover:border-primary">
+<div class="md:col-span-1 text-primary font-mono text-sm font-bold">01</div>
+<div class="md:col-span-3">
+<h3 class="text-2xl font-headline font-bold text-white uppercase group-hover:text-primary transition-colors">Managed_Infra</h3>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest">Type: Core_Service</span>
+</div>
+<div class="md:col-span-6">
+<p class="text-sm text-on-surface-variant leading-relaxed">Full-stack oversight of mission-critical workstations, enterprise servers, and complex networks. Includes automated patch management and proactive resource scaling with zero documented downtime across Tier-1 assets.</p>
+</div>
+<div class="md:col-span-2 flex items-center md:justify-end gap-2">
+<div class="text-[10px] font-mono bg-surface-container-high px-2 py-0.5 text-primary">SLA: 99.9%</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-6 py-8 hover:bg-primary/5 transition-colors px-4 border-l-2 border-transparent hover:border-primary">
+<div class="md:col-span-1 text-primary font-mono text-sm font-bold">02</div>
+<div class="md:col-span-3">
+<h3 class="text-2xl font-headline font-bold text-white uppercase group-hover:text-primary transition-colors">Cyber_Defense</h3>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest">Type: Security_Module</span>
+</div>
+<div class="md:col-span-6">
+<p class="text-sm text-on-surface-variant leading-relaxed">Advanced AI-driven threat detection protocols integrated with 24/7 SOC monitoring. We implement rigid Zero-Trust architecture and automated isolation routines to ensure proprietary data integrity against sophisticated vectors.</p>
+</div>
+<div class="md:col-span-2 flex items-center md:justify-end gap-2">
+<div class="text-[10px] font-mono bg-surface-container-high px-2 py-0.5 text-primary">SOC_COMPLIANT</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-6 py-8 hover:bg-primary/5 transition-colors px-4 border-l-2 border-transparent hover:border-primary">
+<div class="md:col-span-1 text-primary font-mono text-sm font-bold">03</div>
+<div class="md:col-span-3">
+<h3 class="text-2xl font-headline font-bold text-white uppercase group-hover:text-primary transition-colors">Cloud_Sync</h3>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest">Type: Multi_Cloud</span>
+</div>
+<div class="md:col-span-6">
+<p class="text-sm text-on-surface-variant leading-relaxed">High-velocity migration and orchestration for AWS and Azure ecosystems. We optimize cloud spend by an average of 34% while increasing redundancy through distributed containerized architectures.</p>
+</div>
+<div class="md:col-span-2 flex items-center md:justify-end gap-2">
+<div class="text-[10px] font-mono bg-surface-container-high px-2 py-0.5 text-primary">MULTI_TENANT</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 relative overflow-hidden">
+<div class="px-6 lg:px-12 flex flex-col lg:flex-row gap-20">
+<div class="lg:w-1/3 space-y-8 sticky top-32 h-fit">
+<h2 class="text-6xl font-headline font-bold text-white uppercase italic tracking-tighter leading-none">Deployment <br/><span class="text-primary">Lifecycle</span></h2>
+<div class="p-6 dashboard-card border-primary/20 bg-primary/5">
+<p class="text-sm text-on-surface-variant font-mono leading-relaxed">
+                    Our proprietary <span class="text-white">Agile_Ops</span> framework ensures that every deployment phase is documented, validated, and aligned with international security standards (ISO 27001 / SOC 2).
+                </p>
+<div class="mt-6 flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-mono uppercase">Protocol_Active</span>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3 space-y-12">
+<div class="relative pl-12 pb-12 border-l border-outline-variant/30">
+<div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center font-mono text-[10px] text-primary font-bold">01</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="space-y-4">
+<h4 class="text-3xl font-headline font-bold text-white uppercase italic">Full_Spectrum_Audit</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Comprehensive technical debt assessment and vulnerability mapping. We analyze your entire stack through 400+ distinct security checkpoints before recommendation.</p>
+<div class="font-mono text-[10px] text-primary uppercase">Deliverable: Audit_Report_v1.0</div>
+</div>
+<div class="h-48 rounded-sm overflow-hidden dashboard-card">
+<img class="w-full h-full object-cover opacity-60" data-alt="Abstract data mapping" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVXWVHOh1rdOxWwpcZhyWuZx4O4EcO9xyaJFvZf7FAlf3DG0o-oOlhOZ3ta-PGBSPSv7_wjXsohbzwDkqU27RhIGYN01WV9C40edUaGkk8oGren11T_2wESs5MWYO40N8fZh2LhSYJDVW8ONAScwlSfFh5Ik8m6E7GYEnJZMcOi_lhNGpWUuuBP5MLKEJZGjJGtu-sSzyiX984CBAe7_JHyV48SIbw3hi9-ZzYny-zV2jFtJTwwafFcMthI_aWi4AKJ-OP8QzyCMmq"/>
+</div>
+</div>
+</div>
+<div class="relative pl-12 pb-12 border-l border-outline-variant/30">
+<div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center font-mono text-[10px] text-primary font-bold">02</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="space-y-4">
+<h4 class="text-3xl font-headline font-bold text-white uppercase italic">Infrastructure_Rebuild</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Iterative hardening of network parameters. We migrate outdated legacy systems into high-availability cloud-native containers with zero disruption to active workflows.</p>
+<div class="font-mono text-[10px] text-primary uppercase">Deliverable: System_Architecture_Diagram</div>
+</div>
+<div class="h-48 rounded-sm overflow-hidden dashboard-card">
+<img class="w-full h-full object-cover opacity-60" data-alt="Infrastructure blueprint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMsbWBLMJkCM6Jy5mNK5Rhr_K7s1qr8VADVcu6UQqXaTJrdT2CPSx3_OFRiUrXipQB3drvko2ryAWcTEFAIROPJtUVkrlYNdTvItHeMGY-Q01zjjmgoCKUzjNhIDpLiKGmuG0UDPGtsrECko76adVKSp57ttGLGNCeFLACitKPCIygbYog7lCIx2dGQNJXIwQRPbuia719VpkHqeOco3uXsULc0jgOoEw4X_h372iyiy9uDPhQUBvK2vSzzjLtmwY6EgqsFLz1C-OW"/>
+</div>
+</div>
+</div>
+<div class="relative pl-12 border-l border-outline-variant/30">
+<div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center font-mono text-[10px] text-primary font-bold">03</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="space-y-4">
+<h4 class="text-3xl font-headline font-bold text-white uppercase italic">Persistent_Monitoring</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Transition to Active_Watch protocol. Our NOC/SOC teams assume oversight, providing real-time remediation and monthly compliance verification reports.</p>
+<div class="font-mono text-[10px] text-primary uppercase">Deliverable: 24/7_Telemetry_Dashboard</div>
+</div>
+<div class="h-48 rounded-sm overflow-hidden dashboard-card">
+<img class="w-full h-full object-cover opacity-60" data-alt="NOC Dashboard View" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuhq9wqxMQFf_u3HUD4fXkV2zueh7QWXcRU9c5peb7iIXphepLqq5ggCIuncTKKjhpTyPO_7LaKb1qvE_qTaUxZP6JUHoqSP6XO_vvZ23c2s8apBoKxZ78Y7BuqVhP8hdK9xT-0pJzCcAaq7VvJ7-OJHCP0KFCFI47rNufQEzmR75jP2PmPiWUqQgIHrndalxADhCiq_gev8cPPdtA4C-z9ksMeojoodMLv3IZonK7loAOQSUbcF2ydAzpcG62_Y8fpGTxLaSMWo7B"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-high py-20 px-6 lg:px-12 border-y border-outline-variant/20">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="flex flex-col items-center lg:items-start space-y-2">
+<div class="text-5xl font-mono font-bold text-primary tracking-tighter">242<span class="text-xl opacity-50">+</span></div>
+<div class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest text-center lg:text-left">Strategic_Partners</div>
+</div>
+<div class="flex flex-col items-center lg:items-start space-y-2">
+<div class="text-5xl font-mono font-bold text-primary tracking-tighter">15k<span class="text-xl opacity-50">+</span></div>
+<div class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest text-center lg:text-left">Tickets_Resolved</div>
+</div>
+<div class="flex flex-col items-center lg:items-start space-y-2">
+<div class="text-5xl font-mono font-bold text-primary tracking-tighter">12<span class="text-xl opacity-50">ms</span></div>
+<div class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest text-center lg:text-left">Avg_Response_Time</div>
+</div>
+<div class="flex flex-col items-center lg:items-start space-y-2">
+<div class="text-5xl font-mono font-bold text-primary tracking-tighter">100<span class="text-xl opacity-50">%</span></div>
+<div class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest text-center lg:text-left">Compliance_Rating</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 lg:px-12">
+<div class="dashboard-card p-12 lg:p-24 relative overflow-hidden flex flex-col items-center text-center">
+<div class="absolute inset-0 z-0 opacity-10">
+<img class="w-full h-full object-cover" data-alt="Data center background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCodDM1z8kf8lU3jqBEEslEY1XeQFzNVsOtxSeVDnn_KeldzBsKw4F44ciyarCAHmFtqUS9GGX2UhPpjniP7XJZhjkZrbAFdtNS8LPwAj6U1rog5r74xgvAGS_25oRXXPRPqJh8R0EbyGS5g5KXO8DFW00bsCIIDRYYEuTqIYcX1pk7S9v6v1C7hgSDgpHgBV4kE8unFqp6JtIVobuGC18nB63S33irlq0RSPhV2VdvSZVipXpv1Pou6CQXC-Je6ouomO9WOO3-0a4Z"/>
+</div>
+<div class="relative z-10 space-y-8 max-w-4xl">
+<span class="font-mono text-xs text-primary uppercase tracking-[0.4em]">[INITIATE_UPGRADE]</span>
+<h2 class="text-5xl lg:text-7xl font-headline font-extrabold text-white leading-[0.9] uppercase italic">
+                Centralize Your IT Strategy. <br/>Scale Without Friction.
+            </h2>
+<p class="text-lg text-on-surface-variant max-w-2xl mx-auto font-body">
+                Move beyond reactionary support. Implement a high-performance command center for your digital assets today.
+            </p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="primary-gradient-bg text-on-primary-container px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-sm hover:brightness-110">
+                    Schedule Technical Briefing
+                </button>
+<button class="px-10 py-4 border border-outline-variant bg-surface-container/40 rounded-sm font-bold uppercase tracking-widest text-sm text-white hover:bg-surface-variant">
+                    Download Capability Deck
+                </button>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-surface-container-lowest border-t border-primary/10 pt-20 pb-10">
+<div class="px-6 lg:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 font-mono text-xs mb-20">
+<div class="space-y-6">
+<div class="text-xl font-bold text-white font-headline italic uppercase tracking-widest">IT_Experts_Agency</div>
+<p class="text-on-surface-variant leading-relaxed">System architecture and cybersecurity operations for the elite-tier enterprise.</p>
+<div class="text-primary/50">BUILD_VERSION_2024.12.01</div>
+</div>
+<div class="space-y-6">
+<h4 class="text-white font-bold uppercase tracking-widest text-sm">Modules</h4>
+<ul class="space-y-3 text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Managed_Infra</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Security_Ops</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cloud_Orch</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">DevOps_Audit</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="text-white font-bold uppercase tracking-widest text-sm">Registry</h4>
+<ul class="space-y-3 text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Company_History</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Success_Telemetry</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Personnel</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact_Terminal</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="text-white font-bold uppercase tracking-widest text-sm">Protocol</h4>
+<ul class="space-y-3 text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy_Enc</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms_of_Use</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">SLA_Guarantee</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Status_Feed</a></li>
+</ul>
+</div>
+</div>
+<div class="px-6 lg:px-12 border-t border-outline-variant/10 pt-8 text-center">
+<p class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest opacity-50">© 2024 IT_Experts_Agency // All Bits Secured. // Established 2014</p>
+</div>
+</footer>
+
+</body></html>

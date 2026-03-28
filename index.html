@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Experts Agency | Enterprise Infrastructure Operations</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#030712',
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#2dd4bf',
+            surface: 'rgba(17, 24, 39, 0.4)',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP & Lenis Setup in Head -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-bg text-gray-100 font-body relative selection:bg-primary/30 selection:text-white">
+
+  <!-- Glow Orb Follower -->
+  <div class="glow-orb"></div>
+  
+  <!-- Animated Background Mesh -->
+  <div class="bg-mesh"></div>
+  <div class="absolute inset-0 bg-grid pointer-events-none opacity-20"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="flex flex-col items-center gap-4">
+      <div class="font-display font-bold text-2xl tracking-tighter">
+        IT <span class="text-gradient-primary">Experts</span>
+      </div>
+      <div class="loader-bar rounded-full">
+        <div class="loader-progress rounded-full"></div>
+      </div>
+      <div class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mt-2">
+        Initializing Framework...
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================
+       NAVIGATION
+       =============================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-transparent border-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all group-hover:bg-primary/20 group-hover:border-primary/50">
+          <i data-lucide="shield" class="w-5 h-5 text-primary group-hover:text-white transition-colors"></i>
+        </div>
+        <span class="font-display font-bold text-xl tracking-tight text-white">IT <span class="text-gradient-primary group-hover:opacity-80 transition-opacity">Experts</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="font-body text-sm font-medium text-gray-400 hover:text-white transition-colors">Services</a>
+        <a href="#process" class="font-body text-sm font-medium text-gray-400 hover:text-white transition-colors">Lifecycle</a>
+        <a href="#results" class="font-body text-sm font-medium text-gray-400 hover:text-white transition-colors">Metrics</a>
+        <a href="#clients" class="font-body text-sm font-medium text-gray-400 hover:text-white transition-colors">Trust</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="hidden md:flex items-center gap-4">
+        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] uppercase tracking-widest text-accent">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+          SYS Nominal
+        </div>
+        <a href="#contact" class="btn-primary text-sm tracking-wide">
+          Schedule Audit
+        </a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden absolute top-full left-0 right-0 bg-bg/95 backdrop-blur-xl border-b border-white/10 overflow-hidden h-0 opacity-0 px-6">
+      <div class="flex flex-col py-6 gap-6">
+        <a href="#services" class="font-display text-lg font-medium text-gray-300 hover:text-white transition-colors">Services</a>
+        <a href="#process" class="font-display text-lg font-medium text-gray-300 hover:text-white transition-colors">Lifecycle</a>
+        <a href="#results" class="font-display text-lg font-medium text-gray-300 hover:text-white transition-colors">Metrics</a>
+        <a href="#contact" class="btn-primary w-full text-center mt-2">Schedule Audit</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===============================
+       HERO
+       =============================== -->
+  <section class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center w-full z-10">
+      
+      <!-- Left: Copy -->
+      <div class="space-y-8 relative">
+        <div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-[10px] uppercase tracking-[0.2em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Enterprise IT Ops • v4.0
+        </div>
+        
+        <h1 class="hero-headline font-display font-bold text-5xl sm:text-6xl md:text-7xl leading-[1.1] tracking-tighter text-white">
+          <span class="reveal-text"><span class="reveal-line">Centralize</span></span><br/>
+          <span class="reveal-text"><span class="reveal-line">your IT strategy.</span></span><br/>
+          <span class="reveal-text"><span class="reveal-line text-gradient-primary italic pr-4">Scale gracefully.</span></span>
+        </h1>
+        
+        <p class="hero-desc text-lg text-gray-400 font-body max-w-lg leading-relaxed border-l-2 border-white/10 pl-6">
+          Deploying enterprise-grade managed IT with measurable results. We integrate compliance, rapid response, and zero-trust architectures into a single command structure.
+        </p>
+        
+        <div class="hero-cta flex flex-wrap items-center gap-4 pt-2">
+          <a href="#contact" class="btn-primary flex items-center gap-2 text-sm tracking-wide">
+            Request Free Audit
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#services" class="btn-secondary text-sm tracking-wide">
+            View Capabilities
+          </a>
+        </div>
+        
+        <div class="hero-cta flex gap-6 pt-6 opacity-60">
+          <div class="flex items-center gap-2 text-[11px] font-mono text-gray-300 uppercase tracking-widest">
+            <i data-lucide="shield-check" class="w-4 h-4 text-accent"></i> SOC 2
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-mono text-gray-300 uppercase tracking-widest">
+            <i data-lucide="lock" class="w-4 h-4 text-primary"></i> ISO 27001
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right: Visual -->
+      <div class="hero-visual relative hidden md:block">
+        <!-- Abstract Dashboard Representation -->
+        <div class="glass-card rounded-2xl p-6 lg:p-8 relative overflow-hidden z-10 mx-auto max-w-md w-full">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary to-secondary opacity-50"></div>
+          
+          <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-1">Global Health Monitor</div>
+              <div class="text-[11px] font-mono text-gradient-primary">SENTINEL_DASHBOARD</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-accent opacity-50"></span>
+            </div>
+          </div>
+          
+          <div class="space-y-6">
+            <!-- Metric 1 -->
+            <div>
+              <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-2">
+                <span>Threat Level</span>
+                <span class="text-accent">Low Risk</span>
+              </div>
+              <div class="flex items-end gap-2">
+                <span class="font-display font-bold text-4xl text-white">0.002</span>
+                <span class="font-mono text-sm text-gray-500 mb-1">%</span>
+              </div>
+            </div>
+            
+            <!-- Metric 2 -->
+            <div>
+              <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-2">
+                <span>Network Uptime</span>
+                <span class="text-primary">Optimal</span>
+              </div>
+              <div class="font-display font-bold text-4xl text-white">
+                99.99<span class="text-primary text-2xl">9%</span>
+              </div>
+              <!-- Mini progress -->
+              <div class="h-1.5 w-full bg-white/5 rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-secondary w-[99%] rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div>
+              </div>
+            </div>
+            
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2 py-1 bg-white/5 border border-white/10 rounded font-mono text-[9px] uppercase tracking-widest text-gray-300">Active Nodes: 14k+</span>
+              <span class="px-2 py-1 bg-white/5 border border-white/10 rounded font-mono text-[9px] uppercase tracking-widest text-gray-300">Latency: 12ms</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Decorative rings behind the dashboard -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-white/5 rounded-full z-0 pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-primary/10 rounded-full z-0 pointer-events-none scale-110"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===============================
+       MARQUEE TICKER
+       =============================== -->
+  <div class="border-y border-white/5 bg-white/5 py-3 marquee-container">
+    <div class="marquee-content gap-12 font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400 px-6">
+      <span class="flex items-center gap-3"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-accent"></i> Uptime SLA: 99.999%</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="shield" class="w-3.5 h-3.5 text-primary"></i> SOC 2 & ISO 27001</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="clock" class="w-3.5 h-3.5 text-secondary"></i> 24/7 NOC / SOC</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="cloud" class="w-3.5 h-3.5 text-accent"></i> Multi-Cloud: AWS / Azure</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="zap" class="w-3.5 h-3.5 text-primary"></i> Zero-Trust Architecture</span>
+      <span class="text-white/20">•</span>
+      <!-- Repeat for seamless loop -->
+      <span class="flex items-center gap-3"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-accent"></i> Uptime SLA: 99.999%</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="shield" class="w-3.5 h-3.5 text-primary"></i> SOC 2 & ISO 27001</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="clock" class="w-3.5 h-3.5 text-secondary"></i> 24/7 NOC / SOC</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="cloud" class="w-3.5 h-3.5 text-accent"></i> Multi-Cloud: AWS / Azure</span>
+      <span class="text-white/20">•</span>
+      <span class="flex items-center gap-3"><i data-lucide="zap" class="w-3.5 h-3.5 text-primary"></i> Zero-Trust Architecture</span>
+    </div>
+  </div>
+
+<!-- ===============================
+       SERVICES
+       =============================== -->
+  <section id="services" class="py-32 relative z-10 fade-up-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs text-primary uppercase tracking-[0.3em] mb-4">Core Competencies</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+            Engineered for <span class="italic text-gray-400 font-normal">absolute</span> reliability.
+          </h2>
+          <p class="text-gray-400 font-body leading-relaxed text-lg">
+            Three interconnected pillars providing a unified command structure for your digital infrastructure. No downtime, no breaches.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="service-card glass-card rounded-2xl p-8 flex flex-col h-full relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-8 relative z-10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+            <i data-lucide="server" class="w-6 h-6 text-primary group-hover:text-white"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4 relative z-10">Managed Infrastructure</h3>
+          <p class="text-sm text-gray-400 mb-8 leading-relaxed relative z-10 flex-grow">
+            Full-stack management of servers, networks, and endpoints. Proactive monitoring and capacity planning with a guaranteed 99.9% SLA.
+          </p>
+          <ul class="space-y-3 mb-8 relative z-10">
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Bare Metal & VM</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> Patch Management</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i> 24/7 NOC Monitoring</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card glass-card rounded-2xl p-8 flex flex-col h-full relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-b from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-8 relative z-10 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+            <i data-lucide="shield-check" class="w-6 h-6 text-secondary group-hover:text-white"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4 relative z-10">Cybersecurity & SOC</h3>
+          <p class="text-sm text-gray-400 mb-8 leading-relaxed relative z-10 flex-grow">
+            AI-driven threat detection paired with 24/7 SOC operations. Implementing Zero-Trust architectures compliant with SOC 2, ISO 27001, and GDPR.
+          </p>
+          <ul class="space-y-3 mb-8 relative z-10">
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-secondary"></i> Real-Time Threat Hunting</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-secondary"></i> Zero-Trust Implementation</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-secondary"></i> Penetration Testing</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card glass-card rounded-2xl p-8 flex flex-col h-full relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-8 relative z-10 group-hover:bg-accent group-hover:text-bg transition-colors duration-300">
+            <i data-lucide="cloud-cog" class="w-6 h-6 text-accent group-hover:text-bg"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4 relative z-10">Cloud Architecture</h3>
+          <p class="text-sm text-gray-400 mb-8 leading-relaxed relative z-10 flex-grow">
+            Strategic multi-cloud migrations and containerized deployments. Reducing cloud spend by an average of 34% while increasing availability.
+          </p>
+          <ul class="space-y-3 mb-8 relative z-10">
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> AWS · Azure · GCP</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> Kubernetes & Container Ops</li>
+            <li class="flex items-center gap-3 text-xs font-mono text-gray-300"><i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i> FinOps & Cost Optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       PROCESS
+       =============================== -->
+  <section id="process" class="py-32 relative z-10 border-t border-white/5 bg-white/[0.02]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-24 fade-up-section">
+        <p class="font-mono text-xs text-secondary uppercase tracking-[0.3em] mb-4">Deployment Lifecycle</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+          The Phase Protocol.
+        </h2>
+        <p class="text-gray-400 font-body text-lg max-w-2xl mx-auto">
+          A structured four-phase engagement model validated against ISO 27001 standards. Zero disruption to your active workflows.
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical Line -->
+        <div class="absolute left-[23px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent md:-translate-x-1/2"></div>
+        
+        <div class="space-y-24 relative">
+          
+          <!-- Phase 1 -->
+          <div class="process-step relative flex flex-col md:flex-row items-center justify-between gap-12 group">
+            <div class="absolute left-0 md:left-1/2 w-12 h-12 rounded-full bg-bg border border-white/20 flex items-center justify-center -translate-x-0 md:-translate-x-1/2 z-10 group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition-all duration-300">
+              <span class="font-display font-bold text-white">01</span>
+            </div>
+            
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pr-16 text-left md:text-right">
+              <p class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3">Discovery</p>
+              <h3 class="font-display text-2xl font-bold text-white mb-4">Full-Spectrum Audit</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Comprehensive assessment of technical debt, security posture, and infrastructure resilience — evaluated across 400+ checkpoints before a single recommendation is made.
+              </p>
+            </div>
+            <div class="md:w-1/2 pl-20 md:pl-16">
+              <div class="glass-card rounded-xl p-6 relative overflow-hidden group-hover:border-primary/30 transition-colors">
+                <i data-lucide="scan-face" class="w-8 h-8 text-primary mb-4 opacity-70"></i>
+                <p class="font-mono text-xs text-gray-300 uppercase tracking-widest mb-2">Deliverable</p>
+                <p class="font-body text-sm font-medium text-white">Audit Report + Risk Register</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="process-step relative flex flex-col md:flex-row-reverse items-center justify-between gap-12 group">
+            <div class="absolute left-0 md:left-1/2 w-12 h-12 rounded-full bg-bg border border-white/20 flex items-center justify-center -translate-x-0 md:-translate-x-1/2 z-10 group-hover:border-secondary group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)] transition-all duration-300">
+              <span class="font-display font-bold text-white">02</span>
+            </div>
+            
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pl-16 text-left">
+              <p class="font-mono text-[10px] text-secondary uppercase tracking-widest mb-3">Planning</p>
+              <h3 class="font-display text-2xl font-bold text-white mb-4">Architecture Design</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                We engineer a bespoke technical roadmap tailored to your business objectives, budget, and compliance requirements — translating findings into a clear, executable blueprint.
+              </p>
+            </div>
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pr-16 flex justify-start md:justify-end">
+              <div class="glass-card rounded-xl p-6 relative overflow-hidden group-hover:border-secondary/30 transition-colors text-left w-full">
+                <i data-lucide="network" class="w-8 h-8 text-secondary mb-4 opacity-70"></i>
+                <p class="font-mono text-xs text-gray-300 uppercase tracking-widest mb-2">Deliverable</p>
+                <p class="font-body text-sm font-medium text-white">Architecture Diagram + Roadmap</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="process-step relative flex flex-col md:flex-row items-center justify-between gap-12 group">
+            <div class="absolute left-0 md:left-1/2 w-12 h-12 rounded-full bg-bg border border-white/20 flex items-center justify-center -translate-x-0 md:-translate-x-1/2 z-10 group-hover:border-accent group-hover:shadow-[0_0_15px_rgba(45,212,191,0.5)] transition-all duration-300">
+              <span class="font-display font-bold text-white">03</span>
+            </div>
+            
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pr-16 text-left md:text-right">
+              <p class="font-mono text-[10px] text-accent uppercase tracking-widest mb-3">Execution</p>
+              <h3 class="font-display text-2xl font-bold text-white mb-4">Zero-Disruption Deploy</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Iterative rollout of new infrastructure, migrations, and security controls. Staged deployments with rollback protocols ensure active workflows are never interrupted.
+              </p>
+            </div>
+            <div class="md:w-1/2 pl-20 md:pl-16">
+              <div class="glass-card rounded-xl p-6 relative overflow-hidden group-hover:border-accent/30 transition-colors">
+                <i data-lucide="rocket" class="w-8 h-8 text-accent mb-4 opacity-70"></i>
+                <p class="font-mono text-xs text-gray-300 uppercase tracking-widest mb-2">Deliverable</p>
+                <p class="font-body text-sm font-medium text-white">Live System + Deployment Log</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="process-step relative flex flex-col md:flex-row-reverse items-center justify-between gap-12 group">
+            <div class="absolute left-0 md:left-1/2 w-12 h-12 rounded-full bg-bg border border-white/20 flex items-center justify-center -translate-x-0 md:-translate-x-1/2 z-10 group-hover:border-primary group-hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition-all duration-300">
+              <span class="font-display font-bold text-white">04</span>
+            </div>
+            
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pl-16 text-left">
+              <p class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3">Operations</p>
+              <h3 class="font-display text-2xl font-bold text-white mb-4">Sentinel Oversight</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Transition to Active Watch protocol. Our NOC/SOC teams provide 24/7 monitoring, real-time remediation, and monthly compliance verification reports.
+              </p>
+            </div>
+            <div class="md:w-1/2 pl-20 md:pl-0 md:pr-16 flex justify-start md:justify-end">
+              <div class="glass-card rounded-xl p-6 relative overflow-hidden group-hover:border-primary/30 transition-colors text-left w-full">
+                <i data-lucide="eye" class="w-8 h-8 text-primary mb-4 opacity-70"></i>
+                <p class="font-mono text-xs text-gray-300 uppercase tracking-widest mb-2">Deliverable</p>
+                <p class="font-body text-sm font-medium text-white">24/7 Telemetry Dashboard</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ===============================
+       METRICS / STATS
+       =============================== -->
+  <section id="results" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="glass-panel rounded-3xl p-10 md:p-16 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 relative z-10">
+          <!-- Stat 1 -->
+          <div class="text-center md:text-left">
+            <div class="flex items-baseline justify-center md:justify-start gap-1 mb-2">
+              <span class="stat-number font-display font-bold text-5xl md:text-6xl text-white tracking-tighter" data-target="500">0</span>
+              <span class="text-primary font-display font-bold text-3xl">+</span>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Enterprise Clients</p>
+          </div>
+          
+          <!-- Stat 2 -->
+          <div class="text-center md:text-left border-l-0 lg:border-l border-white/10 lg:pl-12">
+            <div class="flex items-baseline justify-center md:justify-start gap-1 mb-2">
+              <span class="stat-number font-display font-bold text-5xl md:text-6xl text-white tracking-tighter" data-target="99">0</span>
+              <span class="text-secondary font-display font-bold text-3xl">.999%</span>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Uptime SLA</p>
+          </div>
+          
+          <!-- Stat 3 -->
+          <div class="text-center md:text-left border-t lg:border-t-0 pt-8 lg:pt-0 border-l-0 lg:border-l border-white/10 lg:pl-12 relative">
+            <div class="flex items-baseline justify-center md:justify-start gap-1 mb-2">
+              <span class="stat-number font-display font-bold text-5xl md:text-6xl text-white tracking-tighter" data-target="12">0</span>
+              <span class="text-accent font-display font-bold text-3xl">ms</span>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Avg Response Time</p>
+          </div>
+          
+          <!-- Stat 4 -->
+          <div class="text-center md:text-left border-t lg:border-t-0 pt-8 lg:pt-0 border-l-0 lg:border-l border-white/10 lg:pl-12">
+            <div class="flex items-baseline justify-center md:justify-start gap-1 mb-2">
+              <span class="stat-number font-display font-bold text-5xl md:text-6xl text-white tracking-tighter" data-target="100">0</span>
+              <span class="text-primary font-display font-bold text-3xl">%</span>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Compliance Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       TESTIMONIALS / TRUST
+       =============================== -->
+  <section id="clients" class="py-32 relative z-10 fade-up-section">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-20 fade-up-section">
+        <p class="font-mono text-xs text-primary uppercase tracking-[0.3em] mb-4">Client Verification</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+          Trusted by <span class="text-gradient-primary">industry leaders.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="glass-card rounded-2xl p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 mb-6">
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+            </div>
+            <p class="text-gray-300 font-body text-sm leading-relaxed mb-8 italic">
+              "They migrated our entire on-premise stack to a multi-cloud architecture in under two weeks with zero downtime. Their Zero-Trust framework transformed our security posture completely."
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-6 border-t border-white/10 border-dashed">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center font-display font-bold text-white text-sm">
+              JM
+            </div>
+            <div>
+              <p class="text-white font-medium text-sm">James Mitchell</p>
+              <p class="text-gray-500 font-mono text-[10px] uppercase">CTO, Apex Financial</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="glass-card rounded-2xl p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 mb-6">
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+            </div>
+            <p class="text-gray-300 font-body text-sm leading-relaxed mb-8 italic">
+              "We passed our SOC 2 Type II audit on the first attempt after IT Experts redesigned our framework. Their team is responsive, deeply technical, and exceptionally reliable."
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-6 border-t border-white/10 border-dashed">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center font-display font-bold text-white text-sm">
+              SR
+            </div>
+            <div>
+              <p class="text-white font-medium text-sm">Sarah Reynolds</p>
+              <p class="text-gray-500 font-mono text-[10px] uppercase">CISO, Meridian Health</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="glass-card rounded-2xl p-8 relative flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 mb-6">
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+              <i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+            </div>
+            <p class="text-gray-300 font-body text-sm leading-relaxed mb-8 italic">
+              "Their cloud cost optimization saved us $420K annually. Best infrastructure investment we've ever made. The continuous monitoring provides total peace of mind for our executive board."
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-6 border-t border-white/10 border-dashed">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center font-display font-bold text-white text-sm">
+              DK
+            </div>
+            <div>
+              <p class="text-white font-medium text-sm">David Kowalski</p>
+              <p class="text-gray-500 font-mono text-[10px] uppercase">VP Eng, NovaTech Logis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- ===============================
+       CONTACT / CTA
+       =============================== -->
+  <section id="contact" class="py-32 relative z-10 border-t border-white/5 bg-gradient-to-b from-transparent to-primary/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- Copy -->
+        <div class="fade-up-section">
+          <p class="font-mono text-xs text-secondary uppercase tracking-[0.3em] mb-4">[ Protocol Initiation ]</p>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6 leading-[1.1]">
+            Scale your infrastructure<br/>
+            <span class="text-gradient-primary italic">without friction.</span>
+          </h2>
+          <p class="text-gray-400 font-body text-lg leading-relaxed mb-8 max-w-md">
+            Start with a free, no-obligation IT audit. Our senior engineers will assess your current state and deliver a custom roadmap in 48 hours.
+          </p>
+          
+          <div class="space-y-4 mb-10">
+            <div class="flex items-start gap-4">
+              <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-white font-medium text-sm">Free Infrastructure Audit</p>
+                <p class="text-gray-500 text-sm mt-1">Full 400-point assessment at zero cost.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-white font-medium text-sm">48-Hour Roadmap</p>
+                <p class="text-gray-500 text-sm mt-1">Actionable technical plan in two business days.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-white font-medium text-sm">No Lock-In Contracts</p>
+                <p class="text-gray-500 text-sm mt-1">Month-to-month. We earn your trust continuously.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap gap-6 pt-8 border-t border-white/10">
+            <a href="mailto:hello@itexpertsagency.com" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
+              <i data-lucide="mail" class="w-5 h-5 group-hover:text-primary transition-colors"></i>
+              <span class="font-mono text-sm">hello@itexpertsagency.com</span>
+            </a>
+            <a href="tel:+18005551234" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
+              <i data-lucide="phone" class="w-5 h-5 group-hover:text-primary transition-colors"></i>
+              <span class="font-mono text-sm">+1 (800) 555-1234</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="glass-card rounded-2xl p-8 lg:p-10 fade-up-section relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 rounded-2xl pointer-events-none"></div>
+          <h3 class="font-display text-2xl font-bold text-white mb-6 relative z-10">Request Your Audit</h3>
+          
+          <form class="space-y-5 relative z-10">
+            <div class="grid grid-cols-2 gap-5">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-gray-400 mb-2">First Name</label>
+                <input type="text" placeholder="James" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-gray-400 mb-2">Last Name</label>
+                <input type="text" placeholder="Mitchell" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all text-sm" />
+              </div>
+            </div>
+            
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-gray-400 mb-2">Work Email</label>
+              <input type="email" placeholder="james@yourcompany.com" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all text-sm" />
+            </div>
+            
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-gray-400 mb-2">Primary Challenge</label>
+              <select class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-gray-300 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all text-sm appearance-none">
+                <option value="" disabled selected>Select primary need...</option>
+                <option>Infrastructure Management</option>
+                <option>Cybersecurity & SOC</option>
+                <option>Cloud Architecture</option>
+                <option>Complete IT Overhaul</option>
+              </select>
+            </div>
+            
+            <button type="button" class="btn-primary w-full flex items-center justify-center gap-2 py-4">
+              Initialize Request
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+            
+            <p class="text-center font-mono text-[9px] text-gray-500 uppercase tracking-widest mt-4">
+              End-to-end encrypted. No spam.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       FOOTER
+       =============================== -->
+  <footer class="bg-black border-t border-white/10 pt-20 pb-10 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+        
+        <!-- Brand -->
+        <div class="lg:col-span-2 space-y-6">
+          <a href="#" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center">
+              <i data-lucide="shield" class="w-4 h-4 text-primary"></i>
+            </div>
+            <span class="font-display font-bold text-lg tracking-tight text-white">IT <span class="text-primary">Experts</span> Agency</span>
+          </a>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+            Enterprise IT operations engineered for companies that cannot afford downtime, breaches, or compliance failures.
+          </p>
+          <div class="flex items-center gap-2 font-mono text-[10px] text-gray-500 uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Build v4.0.2-SENTINEL
+          </div>
+        </div>
+
+        <!-- Links 1 -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6 text-sm tracking-widest uppercase">Services</h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Managed Infra</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Cybersecurity</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Cloud Migrations</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">DevOps & CI/CD</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 2 -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6 text-sm tracking-widest uppercase">Company</h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Case Studies</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Leadership</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 3 -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6 text-sm tracking-widest uppercase">Legal</h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">SLA Guarantee</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">System Status</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest">
+          &copy; 2026 IT Experts Agency. All Bits Secured.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
